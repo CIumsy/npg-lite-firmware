@@ -14,6 +14,12 @@ No LED wiring is needed. The sketch is set up for the six NeoPixels on NPG Lite 
 
 External LED strips are not supported yet, as the wiring and power need to be tested for each strip.
 
+## Upload Firmware
+
+1. In Arduino IDE, install **esp32** by Espressif Systems version **3.2.0** from Boards Manager and **Adafruit NeoPixel** from Library Manager. Select **ESP32C6 Dev Module** with **USB CDC On Boot: Enabled**.
+2. Disconnect the electrode leads from NPG Lite before connecting USB for upload or Serial Monitor checks. Turn on the board and upload the firmware over USB.
+3. Unplug the USB cable. Run NPG Lite on battery whenever the electrode leads are connected to the board.
+
 ## Electrode Placement
 
 1. Clean the skin on the back of your upper arm (triceps) with alcohol swabs and let it dry completely.
@@ -22,11 +28,7 @@ External LED strips are not supported yet, as the wiring and power need to be te
    - Keep both electrodes parallel to the muscle fibres.
    - Place the reference electrode on a nearby bony area, for example the elbow.
 
-## Getting Started
-
-1. In Arduino IDE, install **Adafruit NeoPixel** from the Library Manager. Select **ESP32C6 Dev Module** with **USB CDC On Boot: Enabled**.
-2. Turn on NPG Lite and upload the firmware.
-3. Flex your arm to fade the LEDs in, relax to fade them out.
+With USB unplugged and the board on battery, flex your arm to fade the onboard LEDs in and relax to fade them out.
 
 ## Customization
 
@@ -39,11 +41,12 @@ All settings are at the top of the sketch. Upload the sketch again after changin
 
 ### Setting the Threshold
 
-1. Open the Serial Plotter or Serial Monitor at 115200 baud. The sketch prints the EMG envelope.
-2. Note the value when the muscle is relaxed and when it is flexed.
-3. Set `EMG_THRESHOLD` somewhere between the two.
-   - LEDs turn on without flexing: increase it.
-   - LEDs do not turn on when flexing: decrease it.
+1. With NPG Lite running on battery and USB unplugged, use the LEDs to check the threshold while your arm is relaxed and while you flex.
+   - LEDs turn on without flexing: increase `EMG_THRESHOLD`.
+   - LEDs do not turn on when flexing: decrease `EMG_THRESHOLD`.
+2. Disconnect the electrode leads from NPG Lite before reconnecting USB to upload each change. Unplug USB before reconnecting the leads.
+
+The sketch prints the EMG envelope at 115200 baud for USB Serial checks with the electrode leads disconnected from the board. Use the battery-powered LED feedback to tune with electrodes connected.
 
 ### Setting the Fade Speed
 
